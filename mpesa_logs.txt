@@ -1,0 +1,324 @@
+2026-04-29 17:50:59 - Callback received:
+{"Body":{"stkCallback":{"MerchantRequestID":"08e6-4ff8-a042-c46dbbe741bf6834","CheckoutRequestID":"ws_CO_29042026205057091720386073","ResultCode":1037,"ResultDesc":"DS timeout user cannot be reached."}}}
+
+2026-04-29 17:52:05 - Callback received:
+{"Body":{"stkCallback":{"MerchantRequestID":"98af-41cc-b897-7b9aa487500963386","CheckoutRequestID":"ws_CO_29042026205152681797753414","ResultCode":2001,"ResultDesc":"The initiator information is invalid."}}}
+
+2026-04-29 17:56:19 - Callback received:
+{"Body":{"stkCallback":{"MerchantRequestID":"98af-41cc-b897-7b9aa487500963692","CheckoutRequestID":"ws_CO_29042026205607481797753414","ResultCode":2001,"ResultDesc":"The initiator information is invalid."}}}
+
+
+2026-04-29 18:13:05 - ===== CALLBACK RECEIVED =====
+{"Body":{"stkCallback":{"MerchantRequestID":"98af-41cc-b897-7b9aa487500964896","CheckoutRequestID":"ws_CO_29042026211238587797753414","ResultCode":1037,"ResultDesc":"No response from user."}}}
+✗ UNEXPECTED CALLBACK FORMAT
+Full Response: {"Body":{"stkCallback":{"MerchantRequestID":"98af-41cc-b897-7b9aa487500964896","CheckoutRequestID":"ws_CO_29042026211238587797753414","ResultCode":1037,"ResultDesc":"No response from user."}}}
+===== END CALLBACK =====
+
+
+2026-04-29 18:13:22 - ===== CALLBACK RECEIVED =====
+{"Body":{"stkCallback":{"MerchantRequestID":"98af-41cc-b897-7b9aa487500964960","CheckoutRequestID":"ws_CO_29042026211320085797753414","ResultCode":1032,"ResultDesc":"Request Cancelled by user."}}}
+✗ UNEXPECTED CALLBACK FORMAT
+Full Response: {"Body":{"stkCallback":{"MerchantRequestID":"98af-41cc-b897-7b9aa487500964960","CheckoutRequestID":"ws_CO_29042026211320085797753414","ResultCode":1032,"ResultDesc":"Request Cancelled by user."}}}
+===== END CALLBACK =====
+
+
+2026-04-29 18:15:40 - ===== CALLBACK RECEIVED =====
+{"Body":{"stkCallback":{"MerchantRequestID":"08e6-4ff8-a042-c46dbbe741bf8714","CheckoutRequestID":"ws_CO_29042026211538614797753414","ResultCode":1032,"ResultDesc":"Request Cancelled by user."}}}
+✗ UNEXPECTED CALLBACK FORMAT
+Full Response: {"Body":{"stkCallback":{"MerchantRequestID":"08e6-4ff8-a042-c46dbbe741bf8714","CheckoutRequestID":"ws_CO_29042026211538614797753414","ResultCode":1032,"ResultDesc":"Request Cancelled by user."}}}
+===== END CALLBACK =====
+
+
+2026-04-29 18:15:41 - ===== CALLBACK RECEIVED =====
+{"Body":{"stkCallback":{"MerchantRequestID":"08e6-4ff8-a042-c46dbbe741bf8702","CheckoutRequestID":"ws_CO_29042026211522654797753414","ResultCode":1032,"ResultDesc":"Request Cancelled by user."}}}
+✗ UNEXPECTED CALLBACK FORMAT
+Full Response: {"Body":{"stkCallback":{"MerchantRequestID":"08e6-4ff8-a042-c46dbbe741bf8702","CheckoutRequestID":"ws_CO_29042026211522654797753414","ResultCode":1032,"ResultDesc":"Request Cancelled by user."}}}
+===== END CALLBACK =====
+
+
+2026-04-29 18:16:01 - ===== CALLBACK RECEIVED =====
+{"Body":{"stkCallback":{"MerchantRequestID":"98af-41cc-b897-7b9aa487500965142","CheckoutRequestID":"ws_CO_29042026211545215797753414","ResultCode":1032,"ResultDesc":"Request Cancelled by user."}}}
+✗ UNEXPECTED CALLBACK FORMAT
+Full Response: {"Body":{"stkCallback":{"MerchantRequestID":"98af-41cc-b897-7b9aa487500965142","CheckoutRequestID":"ws_CO_29042026211545215797753414","ResultCode":1032,"ResultDesc":"Request Cancelled by user."}}}
+===== END CALLBACK =====
+
+
+[2026-04-29 18:18:05] STK Push Request
+Phone: 254797753414
+Amount: 4000 KES
+HTTP Code (Token): 200
+Token Response: {
+            "access_token": "Y3klNgNxFHvIGTgaL8ao1GMUYGHI",
+            "expires_in": "3599"
+        }
+        
+Access Token Obtained: Y3klNgNxFHvIGTgaL8ao1GMUYGHI...
+STK Request: {"BusinessShortCode":"174379","Password":"MTc0Mzc5YmZiMjc5ZjlhYTliZGJjZjE1OGU5N2RkNzFhNDY3Y2QyZTBjODkzMDU5YjEwZjc4ZTZiNzJhZGExZWQyYzkxOTIwMjYwNDI5MTgxODA1","Timestamp":"20260429181805","TransactionType":"CustomerPayBillOnline","Amount":4000,"PartyA":254797753414,"PartyB":"174379","PhoneNumber":254797753414,"CallBackURL":"https:\/\/galvanize-amnesty-unleveled.ngrok-free.dev\/mpesa_callback.php","AccountReference":"ErickStore","TransactionDesc":"Payment for Fashion Items"}
+HTTP Code (STK): 200
+STK Response: {
+            "MerchantRequestID":"08e6-4ff8-a042-c46dbbe741bf8920",
+            "CheckoutRequestID":"ws_CO_29042026211806219797753414",
+            "ResponseCode": "0",
+            "ResponseDescription":"Success. Request accepted for processing",
+            "CustomerMessage":"Success. Request accepted for processing"
+        }
+        
+
+[2026-04-29 18:18:15] STK Push Request
+Phone: 254797753414
+Amount: 4000 KES
+HTTP Code (Token): 200
+Token Response: {
+            "access_token": "uLh5QUy4ox8lETA1rqfrtTrOf3Sq",
+            "expires_in": "3599"
+        }
+        
+Access Token Obtained: uLh5QUy4ox8lETA1rqfrtTrOf3Sq...
+STK Request: {"BusinessShortCode":"174379","Password":"MTc0Mzc5YmZiMjc5ZjlhYTliZGJjZjE1OGU5N2RkNzFhNDY3Y2QyZTBjODkzMDU5YjEwZjc4ZTZiNzJhZGExZWQyYzkxOTIwMjYwNDI5MTgxODE1","Timestamp":"20260429181815","TransactionType":"CustomerPayBillOnline","Amount":4000,"PartyA":254797753414,"PartyB":"174379","PhoneNumber":254797753414,"CallBackURL":"https:\/\/galvanize-amnesty-unleveled.ngrok-free.dev\/mpesa_callback.php","AccountReference":"ErickStore","TransactionDesc":"Payment for Fashion Items"}
+HTTP Code (STK): 500
+STK Response: {
+                    "requestId":"08e6-4ff8-a042-c46dbbe741bf8929",
+                    "errorCode": "500.003.02",
+                    "errorMessage": "System is busy. Please try again in few minutes."
+                }
+            
+Redirecting to: payment_status.php?response=%7B%0A++++++++++++++++++++%22requestId%22%3A%2208e6-4ff8-a042-c46dbbe741bf8929%22%2C%0A++++++++++++++++++++%22errorCode%22%3A+%22500.003.02%22%2C%0A++++++++++++++++++++%22errorMessage%22%3A+%22System+is+busy.+Please+try+again+in+few+minutes.%22%0A++++++++++++++++%7D%0A++++++++++++&order_id=10
+
+2026-04-29 18:18:21 - ===== CALLBACK RECEIVED =====
+{"Body":{"stkCallback":{"MerchantRequestID":"08e6-4ff8-a042-c46dbbe741bf8920","CheckoutRequestID":"ws_CO_29042026211806219797753414","ResultCode":1032,"ResultDesc":"Request Cancelled by user."}}}
+✗ UNEXPECTED CALLBACK FORMAT
+Full Response: {"Body":{"stkCallback":{"MerchantRequestID":"08e6-4ff8-a042-c46dbbe741bf8920","CheckoutRequestID":"ws_CO_29042026211806219797753414","ResultCode":1032,"ResultDesc":"Request Cancelled by user."}}}
+===== END CALLBACK =====
+
+
+[2026-04-29 18:19:58] STK Push Request
+Phone: 254720386073
+Amount: 5500 KES
+HTTP Code (Token): 200
+Token Response: {
+            "access_token": "oZeKwHHwUhgTG9516vGPmRBlIG5k",
+            "expires_in": "3599"
+        }
+        
+Access Token Obtained: oZeKwHHwUhgTG9516vGPmRBlIG5k...
+STK Request: {"BusinessShortCode":"174379","Password":"MTc0Mzc5YmZiMjc5ZjlhYTliZGJjZjE1OGU5N2RkNzFhNDY3Y2QyZTBjODkzMDU5YjEwZjc4ZTZiNzJhZGExZWQyYzkxOTIwMjYwNDI5MTgxOTU4","Timestamp":"20260429181958","TransactionType":"CustomerPayBillOnline","Amount":5500,"PartyA":254720386073,"PartyB":"174379","PhoneNumber":254720386073,"CallBackURL":"https:\/\/galvanize-amnesty-unleveled.ngrok-free.dev\/mpesa_callback.php","AccountReference":"ErickStore","TransactionDesc":"Payment for Fashion Items"}
+HTTP Code (STK): 200
+STK Response: {
+            "MerchantRequestID":"08e6-4ff8-a042-c46dbbe741bf9051",
+            "CheckoutRequestID":"ws_CO_29042026211958779720386073",
+            "ResponseCode": "0",
+            "ResponseDescription":"Success. Request accepted for processing",
+            "CustomerMessage":"Success. Request accepted for processing"
+        }
+        
+
+2026-04-29 18:20:23 - ===== CALLBACK RECEIVED =====
+{"Body":{"stkCallback":{"MerchantRequestID":"08e6-4ff8-a042-c46dbbe741bf9051","CheckoutRequestID":"ws_CO_29042026211958779720386073","ResultCode":1,"ResultDesc":"The balance is insufficient for the transaction."}}}
+✗ UNEXPECTED CALLBACK FORMAT
+Full Response: {"Body":{"stkCallback":{"MerchantRequestID":"08e6-4ff8-a042-c46dbbe741bf9051","CheckoutRequestID":"ws_CO_29042026211958779720386073","ResultCode":1,"ResultDesc":"The balance is insufficient for the transaction."}}}
+===== END CALLBACK =====
+
+
+[2026-04-29 18:29:23] STK Push Request
+Phone: 254720386073
+Amount: 1800 KES
+HTTP Code (Token): 200
+Token Response: {
+            "access_token": "37ZGUQgj3h17geLuFSRTWAlSolKh",
+            "expires_in": "3599"
+        }
+        
+Access Token Obtained: 37ZGUQgj3h17geLuFSRTWAlSolKh...
+STK Request: {"BusinessShortCode":"174379","Password":"MTc0Mzc5YmZiMjc5ZjlhYTliZGJjZjE1OGU5N2RkNzFhNDY3Y2QyZTBjODkzMDU5YjEwZjc4ZTZiNzJhZGExZWQyYzkxOTIwMjYwNDI5MTgyOTIz","Timestamp":"20260429182923","TransactionType":"CustomerPayBillOnline","Amount":1800,"PartyA":254720386073,"PartyB":"174379","PhoneNumber":254720386073,"CallBackURL":"https:\/\/galvanize-amnesty-unleveled.ngrok-free.dev\/mpesa_callback.php","AccountReference":"ErickStore","TransactionDesc":"Payment for Fashion Items"}
+HTTP Code (STK): 200
+STK Response: {
+            "MerchantRequestID":"98af-41cc-b897-7b9aa487500966217",
+            "CheckoutRequestID":"ws_CO_29042026212924308720386073",
+            "ResponseCode": "0",
+            "ResponseDescription":"Success. Request accepted for processing",
+            "CustomerMessage":"Success. Request accepted for processing"
+        }
+        
+
+[2026-04-29 19:10:13] STK Push Request
+Phone: 254724127368
+Amount: 4800 KES
+HTTP Code (Token): 0
+Curl Error: Could not resolve host: sandbox.safaricom.co.ke
+
+[2026-04-29 19:10:50] STK Push Request
+Phone: 254724127368
+Amount: 4800 KES
+HTTP Code (Token): 0
+Curl Error: Could not resolve host: sandbox.safaricom.co.ke
+
+[2026-04-29 19:11:02] STK Push Request
+Phone: 254720386073
+Amount: 4800 KES
+HTTP Code (Token): 0
+Curl Error: Could not resolve host: sandbox.safaricom.co.ke
+
+[2026-04-30 08:32:14] STK Push Request
+Phone: 254705246119
+Amount: 1800 KES
+HTTP Code (Token): 200
+Token Response: {
+            "access_token": "80fABB2OuDJYFzMzCvVjNYAWn13Y",
+            "expires_in": "3599"
+        }
+        
+Access Token Obtained: 80fABB2OuDJYFzMzCvVjNYAWn13Y...
+STK Request: {"BusinessShortCode":"174379","Password":"MTc0Mzc5YmZiMjc5ZjlhYTliZGJjZjE1OGU5N2RkNzFhNDY3Y2QyZTBjODkzMDU5YjEwZjc4ZTZiNzJhZGExZWQyYzkxOTIwMjYwNDMwMDgzMjE0","Timestamp":"20260430083214","TransactionType":"CustomerPayBillOnline","Amount":1800,"PartyA":254705246119,"PartyB":"174379","PhoneNumber":254705246119,"CallBackURL":"https:\/\/galvanize-amnesty-unleveled.ngrok-free.dev\/mpesa_callback.php","AccountReference":"ErickStore","TransactionDesc":"Payment for Fashion Items"}
+HTTP Code (STK): 200
+STK Response: {
+            "MerchantRequestID":"4038-4fda-9c69-9b31e58c593311533",
+            "CheckoutRequestID":"ws_CO_30042026113215225705246119",
+            "ResponseCode": "0",
+            "ResponseDescription":"Success. Request accepted for processing",
+            "CustomerMessage":"Success. Request accepted for processing"
+        }
+        
+
+[2026-04-30 08:32:50] STK Push Request
+Phone: 254702145547
+Amount: 1800 KES
+HTTP Code (Token): 200
+Token Response: {
+            "access_token": "ohUuKtbw5V5VuEelvFkREA9ABHAk",
+            "expires_in": "3599"
+        }
+        
+Access Token Obtained: ohUuKtbw5V5VuEelvFkREA9ABHAk...
+STK Request: {"BusinessShortCode":"174379","Password":"MTc0Mzc5YmZiMjc5ZjlhYTliZGJjZjE1OGU5N2RkNzFhNDY3Y2QyZTBjODkzMDU5YjEwZjc4ZTZiNzJhZGExZWQyYzkxOTIwMjYwNDMwMDgzMjUw","Timestamp":"20260430083250","TransactionType":"CustomerPayBillOnline","Amount":1800,"PartyA":254702145547,"PartyB":"174379","PhoneNumber":254702145547,"CallBackURL":"https:\/\/galvanize-amnesty-unleveled.ngrok-free.dev\/mpesa_callback.php","AccountReference":"ErickStore","TransactionDesc":"Payment for Fashion Items"}
+HTTP Code (STK): 200
+STK Response: {
+            "MerchantRequestID":"71ab-441f-b5e8-ac76c38abf843428",
+            "CheckoutRequestID":"ws_CO_30042026113251609702145547",
+            "ResponseCode": "0",
+            "ResponseDescription":"Success. Request accepted for processing",
+            "CustomerMessage":"Success. Request accepted for processing"
+        }
+        
+
+[2026-04-30 08:33:48] STK Push Request
+Phone: 254724127368
+Amount: 1800 KES
+HTTP Code (Token): 200
+Token Response: {
+            "access_token": "QGAv7ReQjbbKGuruUAs7WgAA42E4",
+            "expires_in": "3599"
+        }
+        
+Access Token Obtained: QGAv7ReQjbbKGuruUAs7WgAA42E4...
+STK Request: {"BusinessShortCode":"174379","Password":"MTc0Mzc5YmZiMjc5ZjlhYTliZGJjZjE1OGU5N2RkNzFhNDY3Y2QyZTBjODkzMDU5YjEwZjc4ZTZiNzJhZGExZWQyYzkxOTIwMjYwNDMwMDgzMzQ4","Timestamp":"20260430083348","TransactionType":"CustomerPayBillOnline","Amount":1800,"PartyA":254724127368,"PartyB":"174379","PhoneNumber":254724127368,"CallBackURL":"https:\/\/galvanize-amnesty-unleveled.ngrok-free.dev\/mpesa_callback.php","AccountReference":"ErickStore","TransactionDesc":"Payment for Fashion Items"}
+HTTP Code (STK): 200
+STK Response: {
+            "MerchantRequestID":"08e6-4ff8-a042-c46dbbe741bf51488",
+            "CheckoutRequestID":"ws_CO_30042026113349959724127368",
+            "ResponseCode": "0",
+            "ResponseDescription":"Success. Request accepted for processing",
+            "CustomerMessage":"Success. Request accepted for processing"
+        }
+        
+
+[2026-05-01 11:40:16] STK Push Request
+Phone: 254720386073
+Amount: 2500 KES
+HTTP Code (Token): 200
+Token Response: {
+            "access_token": "oSrvHOEHT6HpJ6EEgtfJq7pftwAG",
+            "expires_in": "3599"
+        }
+        
+Access Token Obtained: oSrvHOEHT6HpJ6EEgtfJq7pftwAG...
+STK Request: {"BusinessShortCode":"174379","Password":"MTc0Mzc5YmZiMjc5ZjlhYTliZGJjZjE1OGU5N2RkNzFhNDY3Y2QyZTBjODkzMDU5YjEwZjc4ZTZiNzJhZGExZWQyYzkxOTIwMjYwNTAxMTE0MDE2","Timestamp":"20260501114016","TransactionType":"CustomerPayBillOnline","Amount":2500,"PartyA":254720386073,"PartyB":"174379","PhoneNumber":254720386073,"CallBackURL":"https:\/\/galvanize-amnesty-unleveled.ngrok-free.dev\/mpesa_callback.php","AccountReference":"ErickStore","TransactionDesc":"Payment for Fashion Items"}
+HTTP Code (STK): 200
+STK Response: {
+            "MerchantRequestID":"4038-4fda-9c69-9b31e58c593392593",
+            "CheckoutRequestID":"ws_CO_01052026144017328720386073",
+            "ResponseCode": "0",
+            "ResponseDescription":"Success. Request accepted for processing",
+            "CustomerMessage":"Success. Request accepted for processing"
+        }
+        
+
+[2026-05-01 11:43:20] STK Push Request
+Phone: 254720386073
+Amount: 2500 KES
+HTTP Code (Token): 200
+Token Response: {
+            "access_token": "2TGvtVy3WUGnOGxdtexO2x3gozDb",
+            "expires_in": "3599"
+        }
+        
+Access Token Obtained: 2TGvtVy3WUGnOGxdtexO2x3gozDb...
+STK Request: {"BusinessShortCode":"174379","Password":"MTc0Mzc5YmZiMjc5ZjlhYTliZGJjZjE1OGU5N2RkNzFhNDY3Y2QyZTBjODkzMDU5YjEwZjc4ZTZiNzJhZGExZWQyYzkxOTIwMjYwNTAxMTE0MzIw","Timestamp":"20260501114320","TransactionType":"CustomerPayBillOnline","Amount":2500,"PartyA":254720386073,"PartyB":"174379","PhoneNumber":254720386073,"CallBackURL":"https:\/\/galvanize-amnesty-unleveled.ngrok-free.dev\/mpesa_callback.php","AccountReference":"ErickStore","TransactionDesc":"Payment for Fashion Items"}
+HTTP Code (STK): 200
+STK Response: {
+            "MerchantRequestID":"3660-4d8c-8113-a7414aca49a24152",
+            "CheckoutRequestID":"ws_CO_01052026144320744720386073",
+            "ResponseCode": "0",
+            "ResponseDescription":"Success. Request accepted for processing",
+            "CustomerMessage":"Success. Request accepted for processing"
+        }
+        
+
+[2026-05-01 11:44:24] STK Push Request
+Phone: 254720386073
+Amount: 2500 KES
+HTTP Code (Token): 200
+Token Response: {
+            "access_token": "DSG5kypi6Lbv8aeIxFsgTPzM8XmA",
+            "expires_in": "3599"
+        }
+        
+Access Token Obtained: DSG5kypi6Lbv8aeIxFsgTPzM8XmA...
+STK Request: {"BusinessShortCode":"174379","Password":"MTc0Mzc5YmZiMjc5ZjlhYTliZGJjZjE1OGU5N2RkNzFhNDY3Y2QyZTBjODkzMDU5YjEwZjc4ZTZiNzJhZGExZWQyYzkxOTIwMjYwNTAxMTE0NDI0","Timestamp":"20260501114424","TransactionType":"CustomerPayBillOnline","Amount":2500,"PartyA":254720386073,"PartyB":"174379","PhoneNumber":254720386073,"CallBackURL":"https:\/\/galvanize-amnesty-unleveled.ngrok-free.dev\/mpesa_callback.php","AccountReference":"ErickStore","TransactionDesc":"Payment for Fashion Items"}
+HTTP Code (STK): 200
+STK Response: {
+            "MerchantRequestID":"4038-4fda-9c69-9b31e58c593393019",
+            "CheckoutRequestID":"ws_CO_01052026144424385720386073",
+            "ResponseCode": "0",
+            "ResponseDescription":"Success. Request accepted for processing",
+            "CustomerMessage":"Success. Request accepted for processing"
+        }
+        
+
+[TEST] 2026-05-01 12:05:33 - SIMULATED PAYMENT FAILURE
+Order ID: 19
+Amount: 1500.00 KES
+
+
+[TEST] 2026-05-01 12:06:58 - SIMULATED PAYMENT SUCCESS
+Order ID: 20
+M-Pesa Code: SWJ20260501120658
+Amount: 4000.00 KES
+
+
+[TEST] 2026-05-01 13:05:08 - SIMULATED PAYMENT SUCCESS
+Order ID: 22
+M-Pesa Code: SWJ20260501130508
+Amount: 1780.00 KES
+
+
+[TEST] 2026-05-01 13:28:12 - SIMULATED PAYMENT FAILURE
+Order ID: 25
+Amount: 2.00 KES
+
+
+[TEST] 2026-05-01 17:53:01 - SIMULATED PAYMENT SUCCESS
+Order ID: 27
+M-Pesa Code: SWJ20260501175301
+Amount: 2.00 KES
+
+
+[TEST] 2026-05-02 19:13:21 - SIMULATED PAYMENT SUCCESS
+Order ID: 30
+M-Pesa Code: SWJ20260502191321
+Amount: 36390.00 KES
+
+
+[TEST] 2026-05-02 20:36:10 - SIMULATED PAYMENT FAILURE
+Order ID: 31
+Amount: 37890.00 KES
+

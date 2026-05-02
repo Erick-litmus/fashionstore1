@@ -1,99 +1,47 @@
 <?php
 session_start();
 if (!isset($_SESSION['user_id'])) {
-    // Redirect to login page if not logged in
     header("Location: login.php");
     exit();
 }
 ?>
 <!DOCTYPE html>
 <html lang="en">
-<?php include 'header.php'; ?>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
-    <link rel="stylesheet" href="index.css">
-    <style>
-        /* General Page Styles */
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f8f9fa;
-            color: #333;
-            text-align: center;
-        }
-
-        h1 {
-         
-            color: white;
-            padding: 20px;
-            margin: 0;
-            font-size: 24px;
-        }
-
-        h2 {
-            color: #444;
-            margin-top: 20px;
-            font-size: 22px;
-        }
-
-        p {
-            max-width: 80%;
-            margin: 10px auto;
-            color: #666;
-            line-height: 1.6;
-            font-size: 18px;
-        }
-
-        /* Dashboard Container */
-        .dashboard-container {
-            max-width: 900px;
-            margin: 30px auto;
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        
-        
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .dashboard-container {
-                width: 90%;
-            }
-
-            h1 {
-                font-size: 20px;
-                padding: 10px;
-            }
-
-            h2 {
-                font-size: 20px;
-            }
-
-            p {
-                font-size: 16px;
-                max-width: 95%;
-            }
-        }
-    </style>
+    <title>Your Dashboard | Erick Fashion Store</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>Welcome to your Dashboard, <?php echo htmlspecialchars($_SESSION['firstname']); ?>!</h1>
+    <?php include 'header.php'; ?>
 
-    <div class="dashboard-container">
-        <h2>About Us</h2>
-        <p>Welcome to Emmanuela Fashion Store! We are your one-stop shop for ladies' clothes, shoes, bags, and cosmetics in Siaya Town.</p>
-        <p>Our mission is to provide high-quality products at affordable prices, ensuring that you always look and feel your best.</p>
-        <p>Whether you're shopping for a special occasion or everyday essentials, we have something for everyone.</p>
-        <p>Thank you for choosing Emmanuela Fashion Store!</p>
+    <main>
+        <section style="text-align: center; margin: 60px 0;">
+            <h1 class="brand-font" style="font-size: 3rem;">Welcome back, <?php echo htmlspecialchars($_SESSION['firstname']); ?>!</h1>
+            <p style="color: #666;">We're happy to have you back at Erick Fashion Store.</p>
+        </section>
 
-      
-    </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+            <div class="form-container" style="margin: 0; max-width: 100%; border-top: 4px solid var(--accent);">
+                <h2 class="brand-font">Profile Details</h2>
+                <p><strong>Name:</strong> <?php echo htmlspecialchars($_SESSION['firstname']); ?></p>
+                <p><strong>Email:</strong> <?php echo htmlspecialchars($_SESSION['email']); ?></p>
+                <div style="margin-top: 20px;">
+                    <a href="logout.php" class="btn-add-cart" style="background: #ef4444;">LOGOUT</a>
+                </div>
+            </div>
+
+            <div class="form-container" style="margin: 0; max-width: 100%; border-top: 4px solid var(--primary);">
+                <h2 class="brand-font">Shopping</h2>
+                <p>View your previous orders or continue shopping for the latest trends.</p>
+                <div style="margin-top: 20px; display: flex; gap: 10px;">
+                    <a href="index.php" class="btn-add-cart">SHOP NOW</a>
+                    <a href="cart.php" class="btn-add-cart" style="background: var(--accent); color: var(--primary);">VIEW CART</a>
+                </div>
+            </div>
+        </div>
+    </main>
 
     <?php include 'footer.php'; ?>
 </body>

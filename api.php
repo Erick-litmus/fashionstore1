@@ -74,15 +74,17 @@ switch ($requstMethod){
 
 function addProduct(){
     global $conn;
+    $data = json_decode(file_get_contents("php://input"), true);
 
     if (!empty($data["name"]) && !empty($data["category"]) && isset($data["price"]) && isset($data["stock"])) {
         $name = $data["name"];
         $category = $data["category"];
         $price = $data["price"];
         $stock = $data["stock"];
+        $image = isset($data["Image"]) ? $data["Image"] : '';
 
 
-        $sql =  $sql = "INSERT INTO products (name, category, price, stock) VALUES ('$name', '$category', '$price', '$stock')";
+        $sql = "INSERT INTO products (Name, Category, Price, Stock, Image) VALUES ('$name', '$category', '$price', '$stock', '$image')";
         if(mysqli_query($conn,$sql)){
             echo json_encode(["message"=> "product added successfully"]);
         }else if(true){
@@ -123,7 +125,7 @@ function updateProduct($ProductID){
         if (isset($data["stock"])) {
             $setValues[] = "stock=" . $data["stock"];
         }
-        $sql = "UPDATE products SET " . implode(", ", $setValues) . " WHERE id=$ProductID";
+        $sql = "UPDATE products SET " . implode(", ", $setValues) . " WHERE ProductID=$ProductID";
 
         if (mysqli_query($conn, $sql)) {
             echo json_encode(["message" => "Product updated successfully"]);

@@ -1,158 +1,158 @@
 <?php
 session_start();
+include 'config.php';
 
-// Database connection
-$conn = new mysqli('localhost', 'root', '', 'fashion_store');
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+// --- CART CONTROLLER (Process POST requests) ---
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['product_id'])) {
+    $productID = intval($_POST['product_id']);
+    $quantity = isset($_POST['quantity']) ? intval($_POST['quantity']) : 1;
 
-// Initialize cart items
-$cartItems = isset($_SESSION['cart']) ? $_SESSION['cart'] : [];
-
-// Fetch product details for items in the cart
-if (!empty($cartItems)) {
-    $productIDs = implode(',', array_keys($cartItems)); // Create a comma-separated list of product IDs
-    $sql = "SELECT * FROM Products WHERE ProductID IN ($productIDs)";
-    $result = $conn->query($sql);
-
-    if (!$result) {
-        die("Query failed: " . $conn->error);
+    if (!isset($_SESSION['cart'])) {
+        $_SESSION['cart'] = [];
     }
-}
 
-// Handle item removal
-if (isset($_GET['remove'])) {
-    $productID = $_GET['remove'];
     if (isset($_SESSION['cart'][$productID])) {
-        unset($_SESSION['cart'][$productID]); // Remove item from session cart
-        header('Location: cart.php'); // Redirect to update the cart display
-        exit();
+        $_SESSION['cart'][$productID] += $quantity;
+    } else {
+        $_SESSION['cart'][$productID] = $quantity;
     }
+
+    // Redirect to same page but with GET to prevent form re-submission
+    header("Location: cart.php?success=1");
+    exit();
 }
 
-// Handle quantity updates
-if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['update_quantity'])) {
-    foreach ($_POST['quantity'] as $productID => $quantity) {
-        if ($quantity <= 0) {
-            unset($_SESSION['cart'][$productID]); // Remove item if quantity is set to 0
-        } else {
-            $_SESSION['cart'][$productID] = $quantity; // Update quantity
+// --- CART DISPLAY LOGIC ---
+$cartItems = isset($_SESSION['cart']) ? $_SESSION['cart'] : [];
+$products = [];
+$total = 0;
+
+if (!empty($cartItems)) {
+    // Filter out invalid IDs to prevent SQL errors
+    $validIDs = array_filter(array_keys($cartItems), function ($id) {
+        return is_numeric($id);
+    });
+    if (!empty($validIDs)) {
+        $productIDs = implode(',', $validIDs);
+        $result = $conn->query("SELECT * FROM products WHERE ProductID IN ($productIDs)");
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $products[] = $row;
+            }
         }
     }
-    header('Location: cart.php'); // Redirect to refresh the cart
+}
+
+// Handle removal
+if (isset($_GET['remove'])) {
+    unset($_SESSION['cart'][$_GET['remove']]);
+    header("Location: cart.php");
     exit();
 }
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Shopping Cart</title>
+    <title>Your Cart | Erick Fashion</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-<style>
 
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 20px 0;
-}
-
-table th, table td {
-  border: 1px solid #ddd;
-  padding: 8px;
-  text-align: left;
-}
-
-table th {
-  background-color: #f2f2f2;
-}
-
-.cart-summary {
-  text-align: right;
-  margin-top: 20px;
-}
-
-.cart-summary h3 {
-  font-size: 20px;
-  margin-bottom: 10px;
-}
-
-button, .remove-item {
-  background: #007bff;
-  color: white;
-  border: none;
-  padding: 8px 12px;
-  text-decoration: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.remove-item {
-  background: #ff0000;
-}
-
-button a {
-  color: white;
-}
-</style>
 <body>
-    <!-- Include Header -->
     <?php include 'header.php'; ?>
 
-    <main>
-        <h1>Your Shopping Cart</h1>
-        <?php if (!empty($cartItems) && isset($result) && $result->num_rows > 0): ?>
-            <form method="POST" action="">
-                <table>
+    <main class="container">
+        <h1 class="brand-font" style="font-size: 2.5rem; text-align: center; margin: 40px 0;">Shopping Cart</h1>
+
+        <?php if (!empty($products)): ?>
+            <div class="cart-table-wrapper" style="overflow-x: auto; background: var(--bg-card); border-radius: 20px; border: 1px solid var(--border); padding: 20px;">
+                <table class="premium-table" style="width: 100%; border-collapse: collapse; min-width: 600px;">
                     <thead>
-                        <tr>
-                            <th>Product</th>
-                            <th>Price</th>
-                            <th>Quantity</th>
-                            <th>Subtotal</th>
-                            <th>Actions</th>
+                        <tr style="border-bottom: 2px solid var(--border); text-align: left; color: var(--accent);">
+                            <th style="padding: 15px; font-family: 'Playfair Display', serif;">Product</th>
+                            <th style="padding: 15px; font-family: 'Playfair Display', serif;">Price</th>
+                            <th style="padding: 15px; font-family: 'Playfair Display', serif;">Quantity</th>
+                            <th style="padding: 15px; font-family: 'Playfair Display', serif;">Subtotal</th>
+                            <th style="padding: 15px;"></th>
                         </tr>
                     </thead>
                     <tbody>
-                        <?php
-                        $total = 0; // Initialize total cost
-                        while ($row = $result->fetch_assoc()):
-                            $productID = $row['ProductID'];
-                            $quantity = $cartItems[$productID];
-                            $subtotal = $row['Price'] * $quantity;
+                        <?php foreach ($products as $p):
+                            $qty = $cartItems[$p['ProductID']];
+                            $subtotal = $p['Price'] * $qty;
                             $total += $subtotal;
-                        ?>
-                            <tr>
-                                <td><?php echo $row['Name']; ?></td>
-                                <td>KSh <?php echo number_format($row['Price'], 2); ?></td>
-                                <td>
-                                    <input type="number" name="quantity[<?php echo $productID; ?>]" value="<?php echo $quantity; ?>" min="1">
+                            ?>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 15px;">
+                                    <div style="display: flex; align-items: center; gap: 15px;">
+                                        <img src="<?php echo htmlspecialchars($p['Image']); ?>" alt="<?php echo htmlspecialchars($p['Name']); ?>" style="width: 70px; height: 90px; object-fit: cover; border-radius: 10px;">
+                                        <span style="font-weight: 600;"><?php echo htmlspecialchars($p['Name']); ?></span>
+                                    </div>
                                 </td>
-                                <td>KSh <?php echo number_format($subtotal, 2); ?></td>
-                                <td>
-                                    <a href="cart.php?remove=<?php echo $productID; ?>" class="remove-item">Remove</a>
+                                <td style="padding: 15px; color: var(--text-muted);">KSh <?php echo number_format($p['Price'], 0); ?></td>
+                                <td style="padding: 15px;">
+                                    <div class="quantity-control-mini" style="display: flex; align-items: center; gap: 10px; background: var(--input-bg); width: fit-content; padding: 5px 10px; border-radius: 8px;">
+                                        <button onclick="updateQty(<?php echo $p['ProductID']; ?>, -1)" style="background:none; border:none; color:var(--text-main); cursor:pointer;">-</button>
+                                        <span style="font-weight: 700; min-width: 20px; text-align: center;"><?php echo $qty; ?></span>
+                                        <button onclick="updateQty(<?php echo $p['ProductID']; ?>, 1)" style="background:none; border:none; color:var(--text-main); cursor:pointer;">+</button>
+                                    </div>
+                                </td>
+                                <td style="padding: 15px; font-weight: 700;">KSh <?php echo number_format($subtotal, 0); ?></td>
+                                <td style="padding: 15px; text-align: right;">
+                                    <a href="cart.php?remove=<?php echo $p['ProductID']; ?>" style="color: #ef4444; text-decoration: none; font-size: 0.85rem; font-weight: 600; opacity: 0.8;">Remove</a>
                                 </td>
                             </tr>
-                        <?php endwhile; ?>
+                        <?php endforeach; ?>
                     </tbody>
                 </table>
-                <div class="cart-summary">
-                    <h3>Total: KSh <?php echo number_format($total, 2); ?></h3>
-                    <button type="submit" name="update_quantity">Update Quantities</button>
-                    <button class="checkout-btn"><a href="checkout.php">Checkout</a></button>
+                
+                <div style="margin-top: 40px; display: flex; justify-content: flex-end; align-items: flex-end; flex-direction: column; gap: 15px;">
+                    <div style="text-align: right;">
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 5px;">Estimated Total</p>
+                        <h2 style="font-size: 2.2rem; color: var(--accent);">KSh <?php echo number_format($total, 0); ?></h2>
+                    </div>
+                    <a href="checkout.php" class="btn-add-cart" style="display: inline-block; width: auto; padding: 18px 60px; letter-spacing: 2px;">PROCEED TO CHECKOUT</a>
                 </div>
-            </form>
+            </div>
         <?php else: ?>
-            <p>Your cart is empty. <a href="index.php">Shop now!</a></p>
+            <div class="empty-cart-state">
+                <i class="fa-solid fa-bag-shopping" style="font-size: 4rem; opacity: 0.2; margin-bottom: 20px;"></i>
+                <h2>Your bag is empty</h2>
+                <p>Looks like you haven't added anything to your collection yet.</p>
+                <a href="index.php" class="btn-add-cart" style="display: inline-block; width: auto; margin-top: 30px; padding: 15px 40px;">
+                    START SHOPPING
+                </a>
+            </div>
         <?php endif; ?>
     </main>
 
-    <!-- Include Footer -->
+    <script>
+        function updateQty(productId, change) {
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = 'cart.php';
+            
+            const idInput = document.createElement('input');
+            idInput.type = 'hidden';
+            idInput.name = 'product_id';
+            idInput.value = productId;
+            
+            const qtyInput = document.createElement('input');
+            qtyInput.type = 'hidden';
+            qtyInput.name = 'quantity';
+            qtyInput.value = change;
+            
+            form.appendChild(idInput);
+            form.appendChild(qtyInput);
+            document.body.appendChild(form);
+            form.submit();
+        }
+    </script>
+
     <?php include 'footer.php'; ?>
 </body>
+
 </html>

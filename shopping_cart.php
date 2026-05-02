@@ -2,12 +2,10 @@
 session_start();
 
 // Connect to the database
-$conn = new mysqli("localhost", "root", "", "fashion_store");
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+include 'config.php';
 
 // Add to cart functionality
+// ... (rest of the logic remains)
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['product_id'])) {
     $productID = $_POST['product_id'];
 
@@ -25,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['product_id'])) {
 }
 
 // Fetch products from the database
-$sql = "SELECT * FROM Product";
+$sql = "SELECT * FROM products";
 $result = $conn->query($sql);
 ?>
 
@@ -34,7 +32,7 @@ $result = $conn->query($sql);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emmanuela Fashion Store</title>
+    <title>Erick Fashion Store</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
